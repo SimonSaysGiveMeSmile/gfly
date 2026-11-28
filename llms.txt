@@ -1,0 +1,25 @@
+# GFly
+
+> GFly is an open-source, browser-based simulation of a real fruit fly (Drosophila melanogaster) brain. It compiles the MaleCNS v1.0 connectome from Janelia Research Campus and Google Research (164,740 neurons, 6,236,426 connections at a 5-synapse threshold) into about 20 MB of static files and runs it live as a leaky integrate-and-fire spiking neural network in a Web Worker, driving a 3D fly body in a three.js scene. There is no backend, no API key and no inference server.
+
+- Live site: https://gfly.site
+- Stack: Next.js 16, React 19, TypeScript, three.js, Tailwind CSS 4 (web/); Python 3 with pyarrow and numpy for offline preprocessing (tools/)
+- Experiments: The Room (looming escape, ON/OFF split, wall following, optomotor response) and game rooms (chess, xiangqi, Go, sudoku, poker, mahjong, pool, bowling, golf, tennis)
+- Key finding: additive circuits (looming escape) reproduce from wiring alone; T4/T5 direction selectivity needs divisive (shunting) inhibition that a current-based LIF model lacks
+- Data: MaleCNS v1.0 connectome, CC-BY 4.0; fly body from flybody (Apache-2.0)
+
+## Docs
+
+- [README](https://github.com/SimonSaysGiveMeSmile/gfly/blob/master/README.md): overview, data reduction, results and the optomotor analysis
+- [Experiment registry](https://github.com/SimonSaysGiveMeSmile/gfly/blob/master/web/src/experiments/registry.ts): every experiment with its claim and status
+- [LIF kernel](https://github.com/SimonSaysGiveMeSmile/gfly/blob/master/web/src/lib/sim/kernel.ts): the spiking network simulation step
+- [Connectome format](https://github.com/SimonSaysGiveMeSmile/gfly/blob/master/web/src/lib/sim/format.ts): how the compiled binaries are read
+- [Connectome builder](https://github.com/SimonSaysGiveMeSmile/gfly/blob/master/tools/build_connectome.py): reduces the Arrow release to static assets
+- [Fly rig](https://github.com/SimonSaysGiveMeSmile/gfly/blob/master/web/src/lib/three/flyRig.ts) and [choreography](https://github.com/SimonSaysGiveMeSmile/gfly/blob/master/web/src/lib/three/flyPose.ts)
+
+## Optional
+
+- [The Room worker](https://github.com/SimonSaysGiveMeSmile/gfly/blob/master/web/src/experiments/baseline-room/worker.ts)
+- [Brain mesh builder](https://github.com/SimonSaysGiveMeSmile/gfly/blob/master/tools/build_brain_mesh.py)
+- [Fly rig exporter](https://github.com/SimonSaysGiveMeSmile/gfly/blob/master/tools/build_fly_rig.py)
+- [Web app package.json](https://github.com/SimonSaysGiveMeSmile/gfly/blob/master/web/package.json)

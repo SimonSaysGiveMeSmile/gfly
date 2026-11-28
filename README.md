@@ -1,16 +1,36 @@
 # GFly
 
+GFly is a browser-based fruit fly brain simulator that runs the complete MaleCNS *Drosophila* connectome live as a spiking neural network, for anyone curious about computational neuroscience, with no server and no account.
+
+![GFly home page: "A real fly brain, running in your browser." with neuron and connection counts and a row of experiments (The Room, Mahjong, Chess)](docs/screenshot.png)
+
+Live demo: https://gfly.site
+
 A field guide to the [MaleCNS v1.0 connectome](https://male-cns.janelia.org/) —
 the complete central nervous system of a male *Drosophila melanogaster*,
 released under CC-BY 4.0 by Janelia Research Campus and Google Research in
 June 2026.
 
-**Live:** https://gfly.site
-
 The whole thing runs in the browser. 164,740 neurons and 6,236,426 connections
 are compiled into 21.7 MB of static assets, decompressed in a worker, and
 stepped as a leaky integrate-and-fire network at interactive speed. There is no
 backend, no API key, and no inference server.
+
+## Features
+
+- **Whole-brain simulation in a tab:** 164,740 neurons and 6,236,426 connections stepped as a leaky integrate-and-fire (LIF) network in a Web Worker
+- **3D brain view:** the official MaleCNS neuropil shell with every neuron that has a reconstructed cell body, lit by its own spikes
+- **Embodied fly:** the flybody model as a three.js skeleton that walks, flies, escapes looming objects and can be flown by hand (W/S, A/D, Space, X)
+- **Compound eyes:** ~880 real optic-lobe columns per eye showing luminance, lamina input and L1/L2 firing
+- **Experiments catalogue** (`web/src/experiments/registry.ts`): The Room (behaviour assays) plus game rooms such as chess, Chinese chess (xiangqi), Go, sudoku, Texas hold'em, mahjong, pool, bowling, golf and tennis, with more planned (lesions, a webcam retina, a neuron atlas)
+- **Brain size menu:** pick a 9, 20 or 75 MB compiled connectome (≥10, ≥5 or ≥1 synapse threshold)
+
+## Tech stack
+
+- **Web app** (`web/`): Next.js 16, React 19, TypeScript, three.js, Tailwind CSS 4, pnpm, deployed on Vercel
+- **Simulation:** plain JavaScript LIF kernel in a Web Worker (`web/src/lib/sim/`)
+- **Offline preprocessing** (`tools/`): Python 3 with pyarrow and numpy turns the Apache Arrow (Feather) release into compact static binaries
+- **Data and assets:** MaleCNS v1.0 (CC-BY 4.0), flybody (Apache-2.0), Poly Haven (CC0), riichi-mahjong-tiles (CC0)
 
 ## Why this is not obvious
 
@@ -82,7 +102,7 @@ claim, and its own way of being wrong. Shared infrastructure lives in `src/lib/s
 new plate starts from a working brain. Add an entry to
 `src/experiments/registry.ts` and it appears in the catalogue.
 
-## Running it
+## Getting started
 
 ```bash
 cd web
@@ -199,8 +219,10 @@ wiring alone. Circuits whose computation is divisive do not, until you supply
 the division yourself. That is a statement about the model class, not about the
 data.
 
-## Credit
+## Credit and license
 
 The data is the work of the FlyEM team at Janelia, the Google Research
 connectomics group, and everyone who proofread the reconstruction. This project
 is independent of both and speaks for neither. Dataset licensed CC-BY 4.0.
+
+This repo has no LICENSE file of its own; third-party data and assets keep the licenses named above.
